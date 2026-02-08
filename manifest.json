@@ -1,0 +1,25 @@
+{
+  "manifest_version": 3,
+  "name": "Usage Tracker Daily Report",
+  "version": "0.1.0",
+  "description": "Tracks active website usage time and generates daily summaries.",
+  "permissions": ["tabs", "storage", "alarms", "webNavigation", "idle"],
+  "host_permissions": ["http://*/*", "https://*/*"],
+  "icons": {
+    "16": "logo.svg",
+    "48": "logo.svg",
+    "128": "logo.svg"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "Usage Tracker",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "logo.svg",
+      "48": "logo.svg",
+      "128": "logo.svg"
+    }
+  }
+}

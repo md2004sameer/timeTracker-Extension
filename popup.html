@@ -1,0 +1,153 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Usage Tracker</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <div class="wrap">
+      <div class="title-row">
+        <img src="logo.svg" class="logo" alt="Usage Tracker" />
+        <h1>Usage Tracker</h1>
+      </div>
+      <div class="nav">
+        <button class="nav-item active" data-tab="overview">Overview</button>
+        <button class="nav-item" data-tab="domains">Domains</button>
+        <button class="nav-item" data-tab="trends">Trends</button>
+        <button class="nav-item" data-tab="settings">Settings</button>
+        <button class="nav-close" id="close-popup">✖</button>
+      </div>
+
+      <div class="tab active" id="tab-overview" data-tab="overview">
+        <div class="row row-top">
+          <div class="row-title">
+            <button id="date-button" class="date-btn">Today</button>
+            <input id="date-input" class="date-input" type="date" />
+          </div>
+          <span id="today-total" class="value">--</span>
+        </div>
+        <div class="row">
+          <span class="label">Active Domain</span>
+          <span id="active-domain" class="value">--</span>
+        </div>
+
+        <h2>Top Sites</h2>
+        <div id="top-sites" class="list"></div>
+
+        <div class="footer">
+          Made with <span class="heart">♥</span> by
+          <a href="https://www.linkedin.com/in/sameerog/" target="_blank" rel="noreferrer" class="author">Sameer</a>
+        </div>
+      </div>
+
+      <div class="tab" id="tab-domains" data-tab="domains">
+        <div class="section-title">Domain Stats</div>
+        <div class="section-subtext">Select a date to view domain breakdown.</div>
+        <div class="row row-top">
+          <div class="row-title">
+            <button id="domain-date-button" class="date-btn">Today</button>
+          </div>
+        </div>
+        <div id="domain-list" class="domain-list"></div>
+      </div>
+
+      <div class="tab" id="tab-trends" data-tab="trends">
+        <div class="section-title">Overall Stats</div>
+        <div class="section-subtext">Summary across all days.</div>
+
+        <div class="stats-grid" id="overall-stats">
+          <div class="stats-item">
+            <div class="stats-label">Today</div>
+            <div class="stats-value" id="stat-today">--</div>
+          </div>
+          <div class="stats-item">
+            <div class="stats-label">All-time</div>
+            <div class="stats-value" id="stat-all-time">--</div>
+          </div>
+        <div class="stats-item">
+          <div class="stats-label">Daily average</div>
+          <div class="stats-value" id="stat-daily-avg">--</div>
+        </div>
+        <div class="stats-item">
+          <div class="stats-label">Weekly average</div>
+          <div class="stats-value" id="stat-weekly-avg">--</div>
+        </div>
+      </div>
+      <div id="trend-list" class="trend-list"></div>
+      </div>
+
+      <div class="tab" id="tab-settings" data-tab="settings">
+        <div class="section-title">Settings</div>
+        <div class="settings-grid">
+          <div class="settings-card">
+            <div class="card-title">Tracking</div>
+            <div class="setting-row">
+              <span>Idle cutoff (seconds)</span>
+              <div class="setting-action">
+                <span id="setting-idle-display" class="setting-value">--</span>
+                <button id="setting-idle" class="ghost-btn" type="button">Change</button>
+              </div>
+            </div>
+            <label class="setting-row toggle-row">
+              <span>Keep tracking when media is playing</span>
+              <input id="setting-media" type="checkbox" />
+            </label>
+            <label class="setting-row toggle-row">
+              <span>Show badge timer</span>
+              <input id="setting-badge" type="checkbox" />
+            </label>
+            <label class="setting-row toggle-row">
+              <span>Pause tracking</span>
+              <input id="setting-pause" type="checkbox" />
+            </label>
+          </div>
+
+          <div class="settings-card">
+            <div class="card-title">Time & Retention</div>
+            <div class="setting-row">
+              <span>Daily reset time</span>
+              <div class="setting-action">
+                <span id="setting-reset-display" class="setting-value">--</span>
+                <button id="setting-reset" class="ghost-btn" type="button">Change</button>
+              </div>
+            </div>
+            <div class="setting-row">
+              <span>Data retention (days)</span>
+              <div class="setting-action">
+                <span id="setting-retention-display" class="setting-value">--</span>
+                <button id="setting-retention" class="ghost-btn" type="button">Change</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="settings-card full">
+            <div class="card-title">Exclusions</div>
+            <div class="setting-row">
+              <span>Exclude domains (one per line)</span>
+              <div class="setting-action">
+                <span id="setting-exclude-display" class="setting-value">0 domains</span>
+                <button id="setting-exclude" class="ghost-btn" type="button">Edit</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section-title">Data</div>
+        <div class="settings-actions">
+          <button id="setting-csv" class="ghost-btn">Export CSV</button>
+          <button id="setting-export" class="ghost-btn">Export JSON</button>
+          <button id="setting-backup" class="ghost-btn">Backup</button>
+          <button id="setting-restore" class="ghost-btn">Restore</button>
+          <input id="setting-restore-input" type="file" accept="application/json" class="date-input" />
+        </div>
+        <div class="settings-actions">
+          <button id="setting-reset-settings" class="ghost-btn">Reset settings</button>
+          <button id="setting-clear" class="danger-btn">Clear all data</button>
+        </div>
+      </div>
+    </div>
+    <script src="popup.js"></script>
+  </body>
+</html>
