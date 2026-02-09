@@ -322,10 +322,14 @@ chrome.idle.onStateChanged.addListener(async (newState) => {
   const settings = await loadSettings();
   setIdleIntervalIfNeeded(settings.idleCutoffSeconds);
   const state = await loadState();
-  if (newState === "idle" || newState === "locked") {
-    if (settings.keepTrackingOnMedia && state.mediaPlaying) return;
+  if (newState === "locked") {
     await handleActivityChange({ windowFocused: false });
-  } else {
+    return;
+  }
+  if (newState === "idle") {
+    return;
+  }
+  if (newState === "active") {
     if (state.activeTabId) {
       const tab = await getTabSafe(state.activeTabId);
       if (!tab) return;

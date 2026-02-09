@@ -476,7 +476,7 @@ async function resetSettings() {
 async function promptIdle() {
   const data = await storageGet([SETTINGS_KEY]);
   const settings = { ...DEFAULT_SETTINGS, ...(data[SETTINGS_KEY] || {}) };
-  const value = window.prompt("Idle cutoff (seconds):", settings.idleCutoffSeconds);
+  const value = window.prompt("Lock detection interval (seconds):", settings.idleCutoffSeconds);
   if (value === null) return;
   const idle = Math.max(10, parseInt(value, 10) || settings.idleCutoffSeconds);
   await storageSet({ [SETTINGS_KEY]: { ...settings, idleCutoffSeconds: idle } });
